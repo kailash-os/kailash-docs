@@ -18,13 +18,13 @@ title: "garak - reference"
 
 ### SYNOPSIS
 
-Not derived automatically - see [upstream documentation](https://github.com/NVIDIA/garak). This page does not
-hand-copy flags (generation contract, ADR-0001).
+The generator derives no synopsis for this page, and it copies no flags by hand (the generation
+contract, ADR-0001). See the [upstream documentation](https://github.com/NVIDIA/garak).
 
 ### SEE ALSO
 
 - Category: [a-02-prompt-injection-jailbreaks](../directory.qmd#cat-a-02-prompt-injection-jailbreaks) in the
-  category directory (sister tools listed there).
+  category directory (sister tools sit beside it).
 - [Configuration reference](../config/garak.qmd) — files, environment variables, samples.
 
 ---

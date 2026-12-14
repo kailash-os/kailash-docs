@@ -168,9 +168,8 @@ def main():
         lines = ['---', f'title: "{tid} - configuration"', '---', '']
         lines.append(f'Configuration surfaces for [{tid}](../tools/{tid}.qmd)')
         lines.append(f'(safety class: {safety}; category: [{cat}](../directory.qmd#cat-{cat})) —')
-        lines.append(f'detected from the upstream documentation at generation')
-        lines.append(f'time ({markers} config-surface markers). The invocation')
-        lines.append('reference stays on the main tool page.')
+        lines.append(f'the upstream documentation shows {markers} config-surface')
+        lines.append('markers. The invocation reference stays on the main tool page.')
         lines.append('')
 
         lines.append('## Configuration files')
@@ -181,9 +180,9 @@ def main():
             for p, ctx in path_rows:
                 lines.append(f'| `{p}` | {ctx} |')
         else:
-            lines.append('No config-file paths surfaced in the upstream README')
-            lines.append('at generation time — the tool likely takes options')
-            lines.append('through flags or environment instead; see upstream.')
+            lines.append('The upstream README shows no config-file paths at')
+            lines.append('generation time. The tool likely takes options by flag')
+            lines.append('or by environment - check the upstream docs.')
         lines.append('')
 
         lines.append('## Environment variables')
@@ -194,10 +193,12 @@ def main():
             for var, ctx in env_rows:
                 lines.append(f'| `{var}` | {ctx} |')
             lines.append('')
-            lines.append('*Names extracted heuristically from upstream docs —')
-            lines.append('verify each against the tool\'s own docs before use.*')
+            lines.append('*The scan finds these names by pattern match in the')
+            lines.append("upstream docs. Check each one against the tool's own")
+            lines.append('docs before use.*')
         else:
-            lines.append('None surfaced in the upstream README at generation time.')
+            lines.append('The upstream README shows no environment variables at')
+            lines.append('generation time.')
         lines.append('')
 
         if blocks:

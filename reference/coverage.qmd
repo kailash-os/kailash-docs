@@ -4,24 +4,27 @@ title: "Coverage"
 
 # Reference coverage {#reference-coverage}
 
-Every tool in the catalogue has a generated man-style page under
-`reference/tools/`, produced from the manifest and each tool's upstream
-README (generation contract, ADR-0001). The [category
-directory](directory.qmd) lists all categories and links every tool
-page; the sidebar groups the pages under their layer header
-("Layer CLASSIC — tools" etc.).
+Every tool in the catalogue gets a generated, man-style page under
+`reference/tools/`. The generator reads the manifest and the tool's
+upstream README (the generation contract, ADR-0001). The [category
+directory](directory.qmd) lists every category and links each tool
+page. The sidebar groups the pages under their layer header
+("Layer CLASSIC — tools" and so on).
 
-**Configuration pages** — tools whose upstream docs show real config
-surfaces get a second page (`reference/config/<tool>.qmd`, "tool -
-configuration") nested under the tool's own page in the sidebar
-("tool - reference" → "tool - configuration"), per ADR-0002. The
-detection pass and the 53 pages shipped with
-[PR #20](https://github.com/kailash-os/kailash-docs/pull/20); the
+**Configuration pages** — some tools show real config surfaces
+(config files, environment variables, sample blocks) in their
+upstream docs. Those tools get a second page:
+`reference/config/<tool>.qmd`, "tool - configuration", nested under
+the tool's own page, per ADR-0002. In the sidebar, "tool - reference"
+opens a sub-section with "tool - configuration" inside. The detection
+pass and the 53 pages shipped with
+[PR #20](https://github.com/kailash-os/kailash-docs/pull/20). The
 layout change (nesting, no separate config part) is recorded in
 ADR-0002.
 
 Every page carries the compact version-lock footnote
 (`ref: [pin](url) - verified <date>`, [#16](https://github.com/kailash-os/kailash-docs/issues/16)).
-Regeneration obligations for version-moved tools are the red-regenerate
-events of the generation contract (ADR-0001); the enforcement gate is
+When a pinned version moves, the page is out of date.
+Regenerate it against the new pin (the red-regenerate events of the
+generation contract, ADR-0001); the enforcement gate is
 [KA-WS-6.7](https://github.com/kailash-os/kailash-docs/issues/8).

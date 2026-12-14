@@ -4,10 +4,11 @@ title: "Category directory"
 
 # Category directory
 
-Every category in the Kailash catalogue, grouped by layer,
-with the tools registered under it. Each category links into
-the per-tool pages of the reference section as they land;
-tools without a page yet are marked as pending.
+Every category in the Kailash catalogue is on this page,
+grouped by layer, with the tools registered under it.
+Each category links into the per-tool reference pages
+as they land. A tool without a page yet carries a
+pending note.
 
 | Layer | Categories | Tools |
 |---|---|---|
@@ -380,4 +381,4 @@ tools without a page yet are marked as pending.
 
 ---
 
-**Provenance.** Generated from `manifest/tools.yaml` (revision `8d9eccb`) on 2026-10-14; 270 tool rows across 28 categories. The manifest remains the single source of truth - this page is regenerated, never hand-edited.
+**Provenance.** Generated from `manifest/tools.yaml` (revision `fb2dbf0a`) on 2026-12-14; 270 tool rows across 28 categories. The manifest stays the single source of truth. The generator rewrites this page at regen time - make no hand edits.

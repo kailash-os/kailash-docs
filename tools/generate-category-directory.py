@@ -47,10 +47,11 @@ def build(manifest_path, manifest_sha, out_path, tool_pages, sibling_pages):
     lines.append('')
     lines.append('# Category directory')
     lines.append('')
-    lines.append('Every category in the Kailash catalogue, grouped by layer,')
-    lines.append('with the tools registered under it. Each category links into')
-    lines.append('the per-tool pages of the reference section as they land;')
-    lines.append('tools without a page yet are marked as pending.')
+    lines.append('Every category in the Kailash catalogue is on this page,')
+    lines.append('grouped by layer, with the tools registered under it.')
+    lines.append('Each category links into the per-tool reference pages')
+    lines.append('as they land. A tool without a page yet carries a')
+    lines.append('pending note.')
     lines.append('')
     lines.append('| Layer | Categories | Tools |')
     lines.append('|---|---|---|')
@@ -90,8 +91,9 @@ def build(manifest_path, manifest_sha, out_path, tool_pages, sibling_pages):
     lines.append('**Provenance.** Generated from `manifest/tools.yaml`'
                  f' (revision `{sha_short}`) on {now};'
                  f' {len(tools)} tool rows across {len(cats)} categories.'
-                 ' The manifest remains the single source of truth -'
-                 ' this page is regenerated, never hand-edited.')
+                 ' The manifest stays the single source of truth.'
+                 ' The generator rewrites this page at regen time -'
+                 ' make no hand edits.')
     lines.append('')
 
     with open(out_path, 'w', encoding='utf-8') as fh:
