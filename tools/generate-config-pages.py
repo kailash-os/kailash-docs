@@ -180,9 +180,10 @@ def main():
             for p, ctx in path_rows:
                 lines.append(f'| `{p}` | {ctx} |')
         else:
-            lines.append('The upstream README shows no config-file paths at')
-            lines.append('generation time. The tool likely takes options by flag')
-            lines.append('or by environment - check the upstream docs.')
+            lines.append('The config scan finds no config-file paths in')
+            lines.append('the upstream README at generation time. The scan')
+            lines.append('reads README text only, so check the upstream docs')
+            lines.append('before you tune the tool.')
         lines.append('')
 
         lines.append('## Environment variables')
@@ -197,8 +198,10 @@ def main():
             lines.append("upstream docs. Check each one against the tool's own")
             lines.append('docs before use.*')
         else:
-            lines.append('The upstream README shows no environment variables at')
-            lines.append('generation time.')
+            lines.append('The env scan finds no environment variable names')
+            lines.append('in the upstream README at generation time. Check the')
+            lines.append('upstream docs before you conclude the tool takes no')
+            lines.append('settings.')
         lines.append('')
 
         if blocks:
