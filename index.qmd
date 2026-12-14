@@ -15,8 +15,7 @@ it.
 ## How the documentation is organised
 
 - **Part I — What is Kailash**: the system's purpose, the lab model,
-  and the four-layer, 32-category taxonomy that organises the tool
-  catalogue.
+  and the four-layer, 32-category taxonomy for the tool catalogue.
 - **Part II — Security & governance**: the build model (declarative
   pins and locks), the safety classes, and the release model.
   Together they show how a tool reaches a gated, versioned system.
