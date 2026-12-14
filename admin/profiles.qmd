@@ -1,7 +1,7 @@
 # Profiles {#admin-profiles}
 
-A **profile** selects which tool categories a Kailash system carries;
-the image name encodes its profile (see
+A **profile** selects which tool categories a Kailash system
+carries; the image name encodes its profile (see
 [Install](install.qmd)):
 
 | Profile | Carries |
@@ -11,10 +11,10 @@ the image name encodes its profile (see
 | `full` | the complete live catalogue ("kali-everything" lab scope) |
 | `headless-agent` | base + CLI only, no desktop; the qcow2 grows at first boot |
 
-Categories are enabled **declaratively** in the system configuration —
-there is no imperative install step that drifts a system away from
-its declaration. Rebuilding against the same lock reproduces the same
-tool set exactly; to move up, enable more categories (per the
-category-module contract every category is one module file) and
-rebuild. See the build-model chapter for why nothing moves in the
-background.
+The system configuration enables categories **declaratively**. No
+imperative install step exists, so a system cannot drift away from
+its declaration. A rebuild against the same lock reproduces the
+same tool set exactly. To move up, enable more categories and
+rebuild. Per the category-module contract, every category is one
+module file. See the build-model chapter for why nothing moves in
+the background.

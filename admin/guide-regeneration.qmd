@@ -1,23 +1,22 @@
 # Regenerating the documentation {#admin-guide-regeneration}
 
-This documentation is generated content, held to the same discipline as every
-other manifest-derived surface:
+This documentation is generated content. It holds to the same
+discipline as every other manifest-derived surface:
 
-- Each reference page states the **exact tool version it was written
-  against** — a version-lock note naming the pin — so every page is
-  bound to a tool version.
-- When a package bump or a release moves a tool's version, that
-  tool's page is **regenerated in the same change**; the repository's
-  coverage and provenance checks enforce this (a page whose recorded
-  pin no longer matches the lock blocks merge). Upstream interface
-  drift is answered by regeneration — never by hand-editing a
+- Each reference page states the **exact tool version** it covers. A
+  version-lock note names the pin, so every page binds to a tool
+  version.
+- A package bump or a release can move a tool's version. The tool's
+  page then **regenerates in the same change**. The repository's
+  coverage and provenance checks enforce this. A page whose recorded
+  pin no longer matches the lock blocks the merge. Regeneration
+  answers upstream interface drift; hand-edits never touch a
   generated page.
-- **Coverage invariant**: every enabled tool has a complete page or an
-  explicit pending stub with a stated reason — the check that proves
-  it is the same CI gate, and tools never vanish silently from the
-  reference.
+- **Coverage invariant**: every enabled tool has a complete page or
+  an explicit pending stub with a stated reason. The same CI gate
+  proves it, and tools never vanish silently from the reference.
 
-The generation pipeline and enforcement gate are the tool-section
-lanes of this window ([the coverage page](../reference/coverage.qmd)
-tracks their status); per-release and per-bump regen obligations are
-ledgered on the standing upkeep issue.
+The generation pipeline and the enforcement gate keep their status
+on [the coverage page](../reference/coverage.qmd). The standing
+upkeep issue carries the per-release and per-bump regeneration
+obligations.
