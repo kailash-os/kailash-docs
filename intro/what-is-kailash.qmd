@@ -1,36 +1,43 @@
 # What is Kailash {#what-is-kailash}
 
-Kailash OS is a **NixOS-based Linux distribution for security
-professionals and AI engineers working on AI-native offence, defence
-and platform work** — built declaratively with Nix flakes. It keeps
-the integrated experience Kali popularised (curated tools, desktop
-menu categories, live images, generated documentation) and re-aims it
-at four pillars: **appsec, apisec, mlsec, aisec**.
+Kailash OS is a **NixOS-based Linux distribution for AI security
+work**, built declaratively with Nix flakes. It serves security
+professionals and AI engineers in AI-native offence, defence and
+platform work. The design keeps the integrated experience Kali made
+popular: curated tools, desktop menu categories, live images, and
+generated documentation. The distribution re-aims that experience at
+four focus areas: **appsec, apisec, mlsec, aisec**.
 
 ## Why it exists
 
-Security work on AI systems needs tooling that is:
+Security work on AI systems needs tooling with three properties:
 
-- **Reproducible** — an experimental result only counts if it can be
-  re-run against the same tool versions. Every package is pinned to an
-  exact source revision with a content hash; the lockfile is the
+- **Reproducible** — an experimental result is valid only when the
+  same tool versions reproduce it. The build pins every package to
+  an exact source revision with a content hash. The lockfile is the
   version of the system.
-- **Declared, not implied** — the tool catalogue is a single manifest
-  that drives packaging, the desktop menu, the CLI, and this guide's
-  reference section. Nothing is installed ad hoc; nothing drifts.
-- **Safety-aware by construction** — tools that talk to live targets
-  or run experimental code are classified and gated, not silently
-  enabled (see [Safety classes](../governance/safety-classes.qmd)).
+- **Declared, not implied** — the tool catalogue is a single
+  manifest. It drives packaging, the desktop menu, the CLI, and this
+  guide's reference section. Nothing installs by hand. Nothing
+  drifts.
+- **Safety-aware by construction** — the build classifies and gates
+  tools that talk to live targets or run experimental code. The
+  system never enables them silently (see
+  [Safety classes](../governance/safety-classes.qmd)).
 
 ## What it is not
 
-Kailash inherits Kali's shape, not its full inventory. Deliberately
-out of scope: no Active Directory / lateral-movement arsenal, no
-social-engineering pack, and no wifi/RF/Bluetooth attack tooling —
-with one opt-in carve-out: software-defined radio (SDR) is kept
-because it is the substrate for signal/voice ML research, not a radio
-hacking kit. The classic layer is a smaller, opinionated, software-only
-subset of Kali's ~300 tools.
+Kailash inherits Kali's structure, not the full inventory. Several
+areas stay out of scope by design:
+
+- no Active Directory or lateral-movement tooling.
+- no social-engineering pack.
+- no wifi/RF/Bluetooth attack tooling.
+
+Software-defined radio (SDR) is the one opt-in exception. The
+signal and voice ML research work runs on it. The radio hacking
+work does not. The CLASSIC layer is a smaller, curated,
+software-only subset of Kali's ~300 tools.
 
 ## Who it is for
 
@@ -44,6 +51,7 @@ Practitioners and researchers doing AI security assessment:
 - **Platform engineers** — the MLOps, storage, serving and local
   inference stack that hosts and observes the models under test.
 
-The pairing thesis behind the catalogue: an attack tool is most useful
-when the system that observes and defends against it ships alongside
-it — the distribution carries both halves of the exercise.
+The catalogue follows a pairing idea. An attack tool is most useful
+next to the system that observes and defends against it. The
+distribution therefore carries the attack half and the defence half
+together.
