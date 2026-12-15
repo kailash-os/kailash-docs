@@ -4,15 +4,14 @@ title: "garak - configuration"
 
 Configuration surfaces for [garak](../tools/garak.qmd)
 (safety class: requires-target; category: [a-02-prompt-injection-jailbreaks](../directory.qmd#cat-a-02-prompt-injection-jailbreaks)) —
-detected from the upstream documentation at generation
-time (16 config-surface markers). The invocation
-reference stays on the main tool page.
+the upstream documentation shows 16 config-surface
+markers. The invocation reference stays on the main tool page.
 
 ## Configuration files
 
-No config-file paths surfaced in the upstream README
-at generation time — the tool likely takes options
-through flags or environment instead; see upstream.
+The upstream README shows no config-file paths at
+generation time. The tool likely takes options by flag
+or by environment - check the upstream docs.
 
 ## Environment variables
 
@@ -28,8 +27,9 @@ through flags or environment instead; see upstream.
 | `BEDROCK_API_KEY` | ude-3-sonnet-20240229-v1:0` or `claude-3-sonnet` * set the `BEDROCK_API_KEY` environment variable to your AWS Bedrock API key; see |
 | `BEDROCK_REGION` | le usage:  ``` export BEDROCK_API_KEY="your-api-key" export BEDROCK_REGION="us-east-1" garak --target_type bedrock --target_name c |
 
-*Names extracted heuristically from upstream docs —
-verify each against the tool's own docs before use.*
+*The scan finds these names by pattern match in the
+upstream docs. Check each one against the tool's own
+docs before use.*
 
 ---
 

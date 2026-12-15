@@ -229,14 +229,14 @@ def build(store):
         if upstream:
             lines.append(f'| Upstream | [{upstream.replace("https://", "")}]({upstream}) |')
         if is_data:
-            lines.append('| Row kind | data pack (bundle description, not an invocation surface) |')
+            lines.append('| Row kind | data pack (a bundle of data; no command to run) |')
         lines.append('')
 
         if 'stale' in (status or ''):
             lines.append('::: {.callout-warning}')
-            lines.append('## Stale classification')
-            lines.append('This row is classed stale in the manifest at generation')
-            lines.append('time - check upstream status before relying on it.')
+            lines.append('## Stale row')
+            lines.append('The manifest marks this row stale. Check the upstream')
+            lines.append('status before the next run.')
             lines.append(':::')
             lines.append('')
 
@@ -250,9 +250,9 @@ def build(store):
             if blocks:
                 lines.append('### SYNOPSIS & usage')
                 lines.append('')
-                lines.append('*Derived from the upstream README at generation')
-                lines.append('time; verify against `--help` where the tool is')
-                lines.append('installed.*')
+                lines.append('*The synopsis is a capture of the upstream README at')
+                lines.append('generation time. Where the tool is installed, check its')
+                lines.append('own `--help` first.*')
                 lines.append('')
                 for b in blocks:
                     lines.append('```')
@@ -262,9 +262,10 @@ def build(store):
             elif upstream:
                 lines.append('### SYNOPSIS')
                 lines.append('')
-                lines.append(f'Not derived automatically - see [upstream '
-                             f'documentation]({upstream}). This page does not')
-                lines.append('hand-copy flags (generation contract, ADR-0001).')
+                lines.append(f'The generator derives no synopsis for this page, '
+                             f'and it copies no flags by hand (the generation')
+                lines.append('contract, ADR-0001). See the [upstream '
+                             f'documentation]({upstream}).')
                 lines.append('')
 
             if readme_read:
@@ -294,18 +295,18 @@ def build(store):
                 if len(cfg_hits) >= 2:
                     lines.append('### CONFIGURATION (detected)')
                     lines.append('')
-                    lines.append(f'Config-surface markers detected in the upstream')
-                    lines.append(f'README ({len(cfg_hits)} matches, e.g. '
+                    lines.append(f'The upstream README shows {len(cfg_hits)} '
+                                 f'config-surface markers (for example '
                                  f'`{cfg_hits[0]}`, `{cfg_hits[1] if len(cfg_hits) > 1 else ""}`).')
-                    lines.append('A full config reference page for this tool is')
-                    lines.append('queued under the config-page policy — this line')
-                    lines.append('is the detection record, not the page.')
+                    lines.append('This tool gets a configuration page under the')
+                    lines.append('config-page policy. This note is the detection')
+                    lines.append('record, not the page.')
                     lines.append('')
 
         lines.append('### SEE ALSO')
         lines.append('')
         lines.append(f'- Category: [{cat}](../directory.qmd#cat-{cat}) in the')
-        lines.append('  category directory (sister tools listed there).')
+        lines.append('  category directory (sister tools sit beside it).')
         cfg_page = os.path.join(os.path.dirname(out_dir_page), 'config',
                                 tid + '.qmd')
         if os.path.exists(cfg_page):

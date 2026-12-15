@@ -127,6 +127,67 @@ title: "orphan(1)"
 A page with no ref footnote at all.
 """
 
+# Stub pages by marker, each with a v-label that mismatches the beta pin.
+# The stale-pin branch skips stub pages (docs_gate.check, is_stub short-circuit):
+# a stub must stay classified as a stub, never silently read as stale.
+SYNOPSIS_STUB = """---
+title: "beta(1) - Kailash Tool Reference"
+---
+
+## beta
+
+> **beta** - Test tool beta.
+
+### SYNOPSIS
+
+derives no synopsis at this pin. Check the upstream repository.
+
+---
+
+ref: [v1.0.0](https://github.com/kailash-os/kailash-packages/blob/main/nvfetcher/_sources/generated.nix) - verified 2026-10-13
+"""
+
+STALE_CALLOUT_STUB = """---
+title: "beta(1) - Kailash Tool Reference"
+---
+
+## beta
+
+> **beta** - Test tool beta.
+
+### DESCRIPTION
+
+The configuration block below carries the detected settings.
+
+### Stale row
+
+The manifest marks this row stale. Check the upstream status before
+the next run.
+
+---
+
+ref: [v1.0.0](https://github.com/kailash-os/kailash-packages/blob/main/nvfetcher/_sources/generated.nix) - verified 2026-10-13
+"""
+
+OLD_PROSE_STUB = """---
+title: "beta(1) - Kailash Tool Reference"
+---
+
+## beta
+
+> **beta** - Test tool beta.
+
+### SYNOPSIS
+
+Not derived automatically - see upstream documentation. This page does
+not hand-copy flags (generation contract, ADR-0001).
+
+---
+
+ref: [v1.0.0](https://github.com/kailash-os/kailash-packages/blob/main/nvfetcher/_sources/generated.nix) - verified 2026-10-13
+"""
+
+
 
 def build_tree(stale: bool) -> Path:
     root = Path(tempfile.mkdtemp(prefix="gate-fixture-"))
@@ -140,6 +201,21 @@ def build_tree(stale: bool) -> Path:
         (root / "reference" / "tools" / "beta.qmd").write_text(
             STALE_PAGE.replace("v1.0.0", "v2.0.0").replace(
                 "2026-10-13", "2026-10-14"))
+    (root / "reference" / "tools" / "orphan.qmd").write_text(NOFOOT_PAGE)
+    mf = root / "manifest-fixture.yaml"
+    mf.write_text(FIXTURE_MANIFEST)
+    pf = root / "pins-fixture.json"
+    pf.write_text(FIXTURE_PINS)
+    return root
+
+
+def build_tree_beta(page_text: str) -> Path:
+    root = Path(tempfile.mkdtemp(prefix="gate-fixture-beta-"))
+    (root / "reference" / "tools").mkdir(parents=True)
+    (root / "reference" / "config").mkdir(parents=True)
+    (root / "reference" / "tools" / "alpha.qmd").write_text(COMPLETE_PAGE)
+    (root / "reference" / "tools" / "gamma.qmd").write_text(STUB_PAGE)
+    (root / "reference" / "tools" / "beta.qmd").write_text(page_text)
     (root / "reference" / "tools" / "orphan.qmd").write_text(NOFOOT_PAGE)
     mf = root / "manifest-fixture.yaml"
     mf.write_text(FIXTURE_MANIFEST)
@@ -194,6 +270,33 @@ def main() -> int:
     if "orphan" in rep2["orphan_pages"]:
         # the orphan page has no manifest row; it stays an inventory item
         pass
+
+    # Regression faces for the is_stub() marker set (the v-label bypass face):
+    # a stub page must never read as stale, and a complete page must still
+    # report stale when its pin label mismatches.
+    for name, page in (
+            ("new synopsis marker", SYNOPSIS_STUB),
+            ("stale-callout marker", STALE_CALLOUT_STUB),
+            ("old prose marker", OLD_PROSE_STUB)):
+        root3 = build_tree_beta(page)
+        rep3 = docs_gate.check(root3, str(root3 / "manifest-fixture.yaml"),
+                               str(root3 / "pins-fixture.json"))
+        if any(x["id"] == "beta" for x in rep3["stale_pins"]):
+            print("FAIL: %s face misread as stale: %s" % (name, rep3["stale_pins"]))
+            ok = False
+        if rep3["verdict"] != "GREEN":
+            print("FAIL: %s face verdict expected GREEN, got %s"
+                  % (name, rep3["verdict"]))
+            ok = False
+        shutil.rmtree(root3, ignore_errors=True)
+    # the complete page (no stub marker) must still carry the stale pin
+    root4 = build_tree_beta(STALE_PAGE.replace("beta(1)", "beta(1)"))
+    rep4 = docs_gate.check(root4, str(root4 / "manifest-fixture.yaml"),
+                           str(root4 / "pins-fixture.json"))
+    if not any(x["id"] == "beta" for x in rep4["stale_pins"]):
+        print("FAIL: complete page with a stale pin lost its stale row: %s"
+              % rep4["stale_pins"]); ok = False
+    shutil.rmtree(root4, ignore_errors=True)
 
     shutil.rmtree(root, ignore_errors=True)
     print("SELF-TEST: %s" % ("PASS" if ok else "FAIL"))

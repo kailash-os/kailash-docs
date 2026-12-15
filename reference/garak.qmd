@@ -32,11 +32,10 @@ garak --version
 
 ## DESCRIPTION
 
-`garak` scans a target model with static, dynamic and adaptive
-**probes**, scores outputs with **detectors**, and modifies probe
-behaviour with **buffs**. All runs require a target generator —
-consistent with its `requires-target` safety class; the tool does
-not self-fire.
+`garak` scans a target model with **probes** — static, dynamic and
+adaptive. **Detectors** score the outputs; **buffs** change how the
+probes behave. Every run needs a target generator; this matches the
+`requires-target` safety class. The tool does not fire without one.
 
 ## EXAMPLES
 
@@ -48,14 +47,17 @@ garak --list_probes -v
 
 ## SEE ALSO
 
-Sister A-2 tools in the same category; the A-2 category page; the
-packaging record ([Kailash OS #81](https://github.com/kailash-os/kailash-os/issues/81)); the full sample this exemplar condenses lives in the
+See the A-2 category in the
+[category directory](directory.qmd#cat-a-02-prompt-injection-jailbreaks)
+for sister tools. The packaging record is
+[Kailash OS #81](https://github.com/kailash-os/kailash-os/issues/81).
+The full sample this exemplar condenses lives in the
 [kailash-website#30 review thread](https://github.com/kailash-os/kailash-website/issues/30#issuecomment-6122448509).
 
 ---
 
 ref: [v0.17.1.pre1-unstable-2026-10-09](https://github.com/kailash-os/kailash-packages/blob/main/nvfetcher/_sources/generated.nix) - verified 2026-10-14
 
-*This page is the template acceptance exemplar: every generated
-reference page must render in this shape (the full template and the
-generation contract are ADR-0001 in this repository).*
+*This page is the template acceptance exemplar. Every generated
+reference page must render in this shape. The full template and the
+generation contract are ADR-0001 in this repository.*

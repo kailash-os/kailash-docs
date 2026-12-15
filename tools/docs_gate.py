@@ -101,10 +101,16 @@ def page_footnote(page_text: str):
 
 
 def is_stub(page_text: str) -> bool:
-    """An explicit PENDING/staleness stub (never a silent omission)."""
+    """An explicit PENDING/staleness stub (never a silent omission).
+
+    Match both prose generations: the pre-conversion frame strings and
+    the ASD-STE100-converted strings a regenerated page now carries.
+    """
     return ("Not derived automatically" in page_text
+            or "derives no synopsis" in page_text
             or "PENDING" in page_text[:4000]
-            or "Stale classification" in page_text)
+            or "Stale classification" in page_text
+            or "The manifest marks this row stale" in page_text)
 
 
 def check(repo_root: Path = REPO_ROOT,
