@@ -1,36 +1,36 @@
 # Kailash OS Documentation {#docs-home}
 
-This is the documentation for **Kailash OS** — a
-NixOS-based Linux distribution for AI security work. It explains what
-the system is, how it is built and governed, how to run it, and (as the
-reference section lands) how to invoke every tool in its catalogue.
+Welcome to the documentation for **Kailash OS** — a
+NixOS-based Linux distribution for AI security work. These pages
+explain what the system is, how it is built and governed, and how to
+run it. The parts below carry the detail.
 
 The distribution's main site is [kailash.site](https://kailash.site);
-this site lives at `docs.kailash.tools`. Task-oriented, worked recipes
-for running the system live in the companion
-[Kailash OS Cookbook](https://book.kailash.tools) — the guide tells you
-what a tool is, the cookbook shows how to use it.
+this site lives at `docs.kailash.tools`. Worked, task-oriented recipes
+live in the companion
+[Kailash OS Cookbook](https://book.kailash.tools). The rule of thumb:
+the guide tells you what a tool is, and the cookbook shows how to use
+it.
 
 ## How the documentation is organised
 
-- **Part I — What is Kailash**: the system's purpose, the lab model it
-  embodies, and the four-layer, 32-category taxonomy that organises its
-  tool catalogue.
-- **Part II — Security & governance**: how the distribution is built —
-  declarative pins and locks, the safety classes that gate runnable
-  tooling, and the release model that versions it.
-- **Part III — Tool reference**: one man-style reference page per tool,
-  generated from the tool manifest. *In build — see the coverage page
-  for the delivery plan.*
+- **Part I — What is Kailash**: the system's purpose, the lab model,
+  and the four-layer, 32-category taxonomy for the tool catalogue.
+- **Part II — Security & governance**: the build model (declarative
+  pins and locks), the safety classes, and the release model.
+  Together they show how a tool reaches a gated, versioned system.
+- **Part III — Tool reference**: one man-style reference page per
+  tool, generated from the tool manifest. The
+  [coverage page](reference/coverage.html) carries the current state.
 - **Part IV — Administrator guide**: install, profile selection,
   updates, and regeneration of this guide itself.
 
 ## Status
 
-The documentation is being built in the 2026.01 release window. Prose parts
-land chapter by chapter; the per-tool reference section is generated
-last, from the same manifest that drives the distribution's packaging.
-Progress is tracked publicly on the repository's issue tracker.
+The guide grows with the [Kailash OS](https://kailash.site) release
+train. Prose chapters land as they finish. The per-tool reference part
+generates last, from the same manifest that drives the distribution's
+packaging. The repository's issue tracker carries the delivery plan.
 
 ## Contact
 

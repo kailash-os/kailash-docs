@@ -1,7 +1,7 @@
 # How Kailash is built {#build-model}
 
-Kailash is built declaratively from **two Nix repositories with a
-clean contract** ([the spec's architecture chapter](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#31-two-repos-two-jobs)):
+**Two Nix repositories with a clean contract** build Kailash
+declaratively ([the spec's architecture chapter](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#31-two-repos-two-jobs)):
 
 - the **OS repository** (`kailash-os`) — the distribution flake: host
   modules, image matrix, the CLI, the menu. It never contains tool
@@ -9,32 +9,33 @@ clean contract** ([the spec's architecture chapter](https://github.com/kailash-o
 - the **packages repository** (`kailash-packages`) — bespoke
   derivations, the overlay, and **the tool manifest**: the single
   hand-maintained registry ([the manifest section](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#42-the-tool-manifest--the-single-source-of-truth)).
-  Every other view — category modules, desktop menu, CLI listing,
-  generated docs, this guide's reference part — is generated from it.
+  The manifest generates every other view: category modules, desktop
+  menu, CLI listing, generated docs, and this guide's reference part.
 
 ## Pins and locks
 
-No package floats:
+No package builds from an unversioned source:
 
-- Bespoke tools are pinned upstream (`nvfetcher`) and committed with
-  content hashes. A pin changes only together with the manifest entry
-  it belongs to — never by hand in the sources directory.
-- Pins carry an **update class** (fast-moving tools are checked
-  weekly, steady ones fortnightly, nixpkgs-native packages ride the
-  nixpkgs refresh only). Automated checks open update PRs only when
-  the new revision passes its smoke check — freshness never lands
-  unreviewed.
-- The `nixpkgs` lock stays put between scheduled refreshes. **The
-  lockfile is the version**: nothing re-links, re-installs or
-  re-downloads in the background. Everything — the OS, the tools, the
-  menu, the docs — is expressed in flakes, with no state outside the
-  store and no imperative install steps to drift an environment.
+- The pin tool (`nvfetcher`) pins bespoke tools upstream. Commits
+  carry content hashes. A pin changes only together with its
+  manifest entry — never by hand in the sources directory.
+- Pins carry an **update class**. The cadence is weekly for
+  fast-moving tools and fortnightly for steady ones; nixpkgs-native
+  packages follow the nixpkgs refresh only. Automated checks open
+  update PRs only when the new revision passes its smoke check, so no
+  update arrives unreviewed.
+- The `nixpkgs` lock does not move between scheduled refreshes.
+  **The lockfile is the version**: nothing re-links, re-installs or
+  re-downloads in the background. Flakes express everything: the OS,
+  the tools, the menu, the docs. No state sits outside the store, and
+  no imperative install step drifts an environment.
 
 ## Software-only posture
 
-The classic layer is software-only by scope: no hardware-hacking,
-wifi/RF or Bluetooth attack stacks ship (the SDR niche stays opt-in
-because signal datasets feed ML research). Network-infrastructure
-exploitation arsenals and social-engineering packs are excluded — the
-distribution re-aims the integrated-distro shape at the AI-security
-pillar set rather than porting Kali's full inventory.
+The classic layer is software-only by scope. It ships no
+hardware-hacking, wifi/RF or Bluetooth attack stacks. The SDR niche
+stays opt-in because signal datasets feed ML research. The
+distribution also excludes network-infrastructure exploitation
+arsenals and social-engineering packs. It re-aims the
+integrated-distro shape at the AI-security pillar set, rather than
+porting Kali's full inventory.
